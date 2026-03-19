@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IESE FBC Boston Trek 2026 — Feedback</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-light: #f5e6e9;
+    --dark: #1a1a1a;
+    --mid: #444;
+    --light: #f4f4f4;
+    --border: #e0e0e0;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--red);
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Logo row */
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  .logo-circles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    width: 88px;
+    flex-shrink: 0;
+  }
+  .logo-circles .circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--red);
+    line-height: 1;
+  }
+  .logo-circles .circle.bottom-center {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+  .logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    color: white;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+  .logo-text span {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 6vw, 52px);
+    color: white;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.82);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.6;
+    max-width: 600px;
+    border-left: 3px solid rgba(255,255,255,0.4);
+    padding-left: 14px;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  /* Section number + heading */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 40px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--red);
+  }
+  .section-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-width: 28px;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--dark);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  /* Card */
+  .card {
+    background: var(--white);
+    padding: 28px;
+    margin-bottom: 14px;
+  }
+
+  /* Form fields */
+  .form-group {
+    margin-bottom: 22px;
+  }
+  .form-group:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  label .req {
+    color: var(--red);
+    margin-left: 2px;
+  }
+  label .hint {
+    font-weight: 400;
+    font-size: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #888;
+    margin-left: 6px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    background: #fafafa;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    border-radius: 0;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--red);
+    background: white;
+  }
+  textarea { resize: vertical; min-height: 90px; }
+
+  /* Row of two */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media(max-width: 540px) { .form-row { grid-template-columns: 1fr; } }
+
+  /* Star rating */
+  .star-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .star-row .star-label {
+    font-size: 12px;
+    color: #999;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    min-width: 52px;
+  }
+  .stars {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 3px;
+  }
+  .stars input { display: none; }
+  .stars label {
+    cursor: pointer;
+    font-size: 28px;
+    color: #ddd;
+    margin: 0;
+    padding: 0;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    transition: color 0.1s;
+    line-height: 1;
+  }
+  .stars input:checked ~ label,
+  .stars label:hover,
+  .stars label:hover ~ label {
+    color: var(--red);
+  }
+
+  /* Scale (1–5 button row) */
+  .scale-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .scale-row .scale-end {
+    font-size: 12px;
+    color: #888;
+    white-space: nowrap;
+    min-width: 80px;
+  }
+  .scale-row .scale-end.right { text-align: right; }
+  .scale-btns {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+  }
+  .scale-btns input { display: none; }
+  .scale-btns label {
+    flex: 1;
+    text-align: center;
+    padding: 10px 4px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    color: #888;
+    text-transform: none;
+    letter-spacing: 0;
+    margin: 0;
+    transition: all 0.12s;
+    background: #fafafa;
+  }
+  .scale-btns input:checked + label {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+  }
+  .scale-btns label:hover { border-color: var(--red); color: var(--red); }
+  .scale-btns input:checked + label:hover { color: white; }
+
+  /* Checkbox / radio group */
+  .check-group, .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .check-group label, .radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--dark);
+    cursor: pointer;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    background: #fafafa;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .check-group label:hover, .radio-group label:hover {
+    border-color: var(--red);
+    background: var(--red-light);
+  }
+  .check-group input, .radio-group input { display: none; }
+  .check-group input:checked + span,
+  .radio-group input:checked + span { color: var(--red); font-weight: 700; }
+  .check-group label:has(input:checked),
+  .radio-group label:has(input:checked) {
+    border-color: var(--red);
+    background: var(--red-light);
+  }
+  .check-group label input[type="checkbox"] + span::before,
+  .radio-group label input[type="radio"] + span::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ccc;
+    background: white;
+    flex-shrink: 0;
+    transition: all 0.12s;
+    margin-right: 2px;
+  }
+  .radio-group label input[type="radio"] + span::before { border-radius: 50%; }
+  .check-group label:has(input:checked) input + span::before,
+  .radio-group label:has(input:checked) input + span::before {
+    background: var(--red);
+    border-color: var(--red);
+  }
+
+  /* Highlight box */
+  .callout {
+    background: var(--red-light);
+    border-left: 4px solid var(--red);
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+  .callout strong { color: var(--red); }
+
+  /* Submit */
+  .submit-area {
+    text-align: center;
+    padding: 36px 0 0;
+  }
+  .submit-btn {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 16px 56px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .submit-btn:hover { background: #a50d24; }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-note {
+    font-size: 13px;
+    color: #999;
+    margin-top: 12px;
+  }
+
+  /* Unanswered required field highlight */
+  .form-group.unanswered {
+    background: #fff0f0;
+    border-left: 4px solid var(--red);
+    padding-left: 24px;
+    margin-left: -28px;
+    padding-right: 4px;
+  }
+  .form-group.unanswered > label:first-child {
+    color: var(--red);
+  }
+  @media (max-width: 600px) {
+    .form-group.unanswered {
+      margin-left: -16px;
+      padding-left: 12px;
+    }
+  }
+
+  /* Thank-you overlay */
+  #thankyou {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,26,26,0.92);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  #thankyou.show { display: flex; }
+  .ty-box {
+    background: white;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    padding: 48px 40px;
+  }
+  .ty-box .ty-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+    color: white;
+  }
+  .ty-box h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--dark);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .ty-box p {
+    font-size: 15px;
+    color: var(--mid);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .ty-close {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 12px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 22px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* Other — always visible input */
+  .other-input-wrap {
+    margin-top: 6px;
+    padding: 10px 14px;
+    background: #f0f0f0;
+    border-left: 3px solid var(--border);
+  }
+  .other-input-wrap label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 6px;
+  }
+  .other-input {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    background: white;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.15s;
+    resize: vertical;
+    min-height: 60px;
+  }
+  .other-input:focus { border-color: var(--red); background: white; }
+  @media(max-width:600px) { .other-input { font-size: 16px; } }
+
+  /* ── MOBILE FIRST ── */
+  @media (max-width: 600px) {
+    /* Hero */
+    .hero { padding: 28px 20px 28px; }
+    .logo-circles { gap: 5px; width: 72px; }
+    .logo-circles .circle { width: 31px; height: 31px; font-size: 15px; }
+    .logo-text { font-size: 24px; }
+    .logo-text span { font-size: 11px; margin-top: 5px; }
+    .logo-row { gap: 14px; margin-bottom: 24px; }
+    .hero h1 { font-size: 36px; }
+    .hero-sub { font-size: 11px; letter-spacing: 0.03em; margin-bottom: 14px; }
+    .hero-desc { font-size: 14px; }
+
+    /* Layout */
+    .main { padding: 0 12px 48px; }
+    .card { padding: 20px 16px; }
+    .section-header { margin: 28px 0 14px; }
+    .section-title { font-size: 18px; }
+
+    /* Inputs — bigger touch targets, no zoom on iOS */
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea { font-size: 16px; padding: 13px 12px; }
+    textarea { min-height: 100px; }
+
+    /* Scale row — stack label above buttons on mobile */
+    .scale-row { flex-direction: column; align-items: stretch; gap: 6px; }
+    .scale-row .scale-end { min-width: unset; font-size: 11px; }
+    .scale-row .scale-end.right { text-align: left; display: none; }
+    .scale-btns { gap: 4px; }
+    .scale-btns label { padding: 14px 4px; font-size: 16px; }
+
+    /* Stars — bigger tap area */
+    .stars label { font-size: 36px; }
+    .star-row { gap: 4px; }
+    .star-row .star-label { font-size: 11px; min-width: 36px; }
+
+    /* Radio & checkbox — bigger tap targets */
+    .check-group, .radio-group { gap: 8px; }
+    .check-group label, .radio-group label {
+      padding: 14px 12px;
+      font-size: 15px;
+      line-height: 1.4;
+      align-items: flex-start;
+    }
+    .check-group label input[type="checkbox"] + span::before,
+    .radio-group label input[type="radio"] + span::before {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Callout */
+    .callout { font-size: 13px; padding: 12px 14px; }
+
+    /* Submit */
+    .submit-btn { width: 100%; padding: 18px; font-size: 17px; }
+    .submit-area { padding: 24px 0 0; }
+    .submit-note { font-size: 12px; }
+
+    /* Thank you box */
+    .ty-box { padding: 36px 24px; }
+    .ty-box h2 { font-size: 24px; }
+    .ty-close { width: 100%; padding: 16px; }
+
+    /* Hide form-row side-by-side, always stack */
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="logo-row">
+      <div class="logo-circles">
+        <div class="circle">F</div>
+        <div class="circle">B</div>
+        <div class="circle bottom-center">C</div>
+      </div>
+      <div class="logo-text">
+        IESE<br>Family<br>Business<br>Club
+        <span>MBA 2027 · Barcelona</span>
+      </div>
+    </div>
+    <p class="hero-sub">5th – 8th March 2026 · Boston &amp; Cambridge, Massachusetts</p>
+    <h1>Boston Trek<br>Feedback</h1>
+    <p class="hero-desc">
+      Your honest feedback helps us improve future treks and demonstrates value to our club leadership and school. This should take around 10 minutes to complete. Your input directly shapes the next trek and our conference in November.
+    </p>
+  </div>
+</div>
+
+<!-- Form -->
+<div class="main">
+  <form id="feedbackForm" action="https://formsubmit.co/Sydney.Ontong@iese.net" method="POST">
+
+    <!-- 01 · About You -->
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">About You</span>
+    </div>
+    <div class="card">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" name="name" required placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Email <span class="hint">(optional)</span></label>
+          <input type="email" name="email" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your connection to a family business <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="fb_connection" value="owner" required><span>Current or future owner / next gen</span></label>
+          <label><input type="radio" name="fb_connection" value="advisor"><span>Advisor or consultant to family businesses</span></label>
+          <label><input type="radio" name="fb_connection" value="interested"><span>Interested in working with family businesses</span></label>
+          <label><input type="radio" name="fb_connection" value="other"><span>Other / no direct connection</span></label>
+        </div>
+        <div class="other-input-wrap"><label for="fb_connection_other">If other, please specify</label><textarea class="other-input" id="fb_connection_other" name="fb_connection_other" placeholder="Type your response here…"></textarea></div>
+      </div>
+      <div class="form-group">
+        <label>Have you worked in your family business before the MBA? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="fb_experience" value="full_time" required><span>Yes — full time</span></label>
+          <label><input type="radio" name="fb_experience" value="part_time"><span>Yes — part time or during holidays</span></label>
+          <label><input type="radio" name="fb_experience" value="no_plan"><span>No — but I plan to after the MBA</span></label>
+          <label><input type="radio" name="fb_experience" value="no_noplan"><span>No — and I don't currently plan to</span></label>
+          <label><input type="radio" name="fb_experience" value="na"><span>Not applicable — no family business</span></label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>What generation is your family business currently in? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="fb_generation" value="1st" required><span>1st generation — founded by a parent or myself</span></label>
+          <label><input type="radio" name="fb_generation" value="2nd"><span>2nd generation</span></label>
+          <label><input type="radio" name="fb_generation" value="3rd"><span>3rd generation</span></label>
+          <label><input type="radio" name="fb_generation" value="4th_plus"><span>4th generation or beyond</span></label>
+          <label><input type="radio" name="fb_generation" value="na"><span>Not applicable — no family business</span></label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Do you intend to return to your family business after the MBA? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="fb_return" value="yes_definite" required><span>Yes — it's the plan</span></label>
+          <label><input type="radio" name="fb_return" value="yes_likely"><span>Likely — but I want to gain outside experience first</span></label>
+          <label><input type="radio" name="fb_return" value="unsure"><span>Unsure — still figuring it out</span></label>
+          <label><input type="radio" name="fb_return" value="no"><span>No — I'm pursuing a different path</span></label>
+          <label><input type="radio" name="fb_return" value="na"><span>Not applicable — no family business</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 · Overall Experience -->
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Overall Experience</span>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label>How would you rate the trek overall? <span class="req">*</span></label>
+        <div class="star-row">
+          <span class="star-label">Poor</span>
+          <div class="stars">
+            <input type="radio" id="s5" name="overall_rating" value="5" required>
+            <label for="s5">★</label>
+            <input type="radio" id="s4" name="overall_rating" value="4">
+            <label for="s4">★</label>
+            <input type="radio" id="s3" name="overall_rating" value="3">
+            <label for="s3">★</label>
+            <input type="radio" id="s2" name="overall_rating" value="2">
+            <label for="s2">★</label>
+            <input type="radio" id="s1" name="overall_rating" value="1">
+            <label for="s1">★</label>
+          </div>
+          <span class="star-label">Excellent</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>How likely are you to recommend the trek to next year's cohort? <span class="req">*</span>
+          <span class="hint">1 = Not at all, 5 = Definitely</span>
+        </label>
+        <div class="scale-row">
+          <span class="scale-end">Not likely</span>
+          <div class="scale-btns">
+            <input type="radio" id="r1" name="recommend" value="1" required><label for="r1">1</label>
+            <input type="radio" id="r2" name="recommend" value="2"><label for="r2">2</label>
+            <input type="radio" id="r3" name="recommend" value="3"><label for="r3">3</label>
+            <input type="radio" id="r4" name="recommend" value="4"><label for="r4">4</label>
+            <input type="radio" id="r5" name="recommend" value="5"><label for="r5">5</label>
+          </div>
+          <span class="scale-end right">Very likely</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Did the trek meet your expectations? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="expectations" value="exceeded" required><span>Exceeded expectations</span></label>
+          <label><input type="radio" name="expectations" value="met"><span>Met expectations</span></label>
+          <label><input type="radio" name="expectations" value="partially"><span>Partially met expectations</span></label>
+          <label><input type="radio" name="expectations" value="fell_short"><span>Fell short of expectations</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 · BanyanGlobal Visit -->
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">BanyanGlobal Visit</span>
+    </div>
+    <div class="card">
+      <div class="callout">
+        <strong>Friday, 6 March</strong> — 1:30 PM session at Banyan's offices (66 Long Wharf) including the Open Mic Roundtable and New Book Chapter Workshop with Rob Lachenauer &amp; Nick Di Loreto, a breakout session with Karen Dillon (former editor of Harvard Business Review), and the Cocktail Reception.
+      </div>
+      <div class="form-group">
+        <label>Rate the BanyanGlobal session overall <span class="req">*</span>
+          <span class="hint">1 = Poor, 5 = Excellent</span>
+        </label>
+        <div class="scale-row">
+          <span class="scale-end">Poor</span>
+          <div class="scale-btns">
+            <input type="radio" id="b1" name="banyan_rating" value="1" required><label for="b1">1</label>
+            <input type="radio" id="b2" name="banyan_rating" value="2"><label for="b2">2</label>
+            <input type="radio" id="b3" name="banyan_rating" value="3"><label for="b3">3</label>
+            <input type="radio" id="b4" name="banyan_rating" value="4"><label for="b4">4</label>
+            <input type="radio" id="b5" name="banyan_rating" value="5"><label for="b5">5</label>
+          </div>
+          <span class="scale-end right">Excellent</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Which part of the Banyan session was most valuable? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="banyan_best" value="open_mic" required><span>Open Mic Roundtable — introducing ourselves and exploring shared topics</span></label>
+          <label><input type="radio" name="banyan_best" value="book_workshop"><span>New Book Chapter Workshop — engaging with Rob &amp; Nick's upcoming research</span></label>
+          <label><input type="radio" name="banyan_best" value="karen_session"><span>Karen Dillon's breakout — How Will You Measure Your Life?</span></label>
+          <label><input type="radio" name="banyan_best" value="cocktail"><span>Cocktail Reception with MIT, LBS &amp; Babson</span></label>
+          <label><input type="radio" name="banyan_best" value="equally"><span>All parts were equally valuable</span></label>
+          <label><input type="radio" name="banyan_best" value="other"><span>Other</span></label>
+        </div>
+        <div class="other-input-wrap"><label for="banyan_best_other">If other, please specify</label><textarea class="other-input" id="banyan_best_other" name="banyan_best_other" placeholder="Type your response here…"></textarea></div>
+      </div>
+      <div class="form-group">
+        <label>Any specific feedback on the Banyan session or suggestions for future visits?</label>
+        <textarea name="banyan_feedback" placeholder="What worked well? What could be improved? Any topics you wished had been covered?"></textarea>
+      </div>
+    </div>
+
+    <!-- 04 · HBS Classes -->
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">HBS MBA Classes</span>
+    </div>
+    <div class="card">
+      <div class="callout">
+        <strong>Friday, 6 March — Harvard Business School</strong><br>
+        We sat in on MBA classes at HBS as part of our morning programme before heading to BanyanGlobal.
+      </div>
+      <div class="form-group">
+        <label>Rate the HBS class experience overall <span class="req">*</span>
+          <span class="hint">1 = Poor, 5 = Excellent</span>
+        </label>
+        <div class="scale-row">
+          <span class="scale-end">Poor</span>
+          <div class="scale-btns">
+            <input type="radio" id="hc1" name="hbs_class_rating" value="1" required><label for="hc1">1</label>
+            <input type="radio" id="hc2" name="hbs_class_rating" value="2"><label for="hc2">2</label>
+            <input type="radio" id="hc3" name="hbs_class_rating" value="3"><label for="hc3">3</label>
+            <input type="radio" id="hc4" name="hbs_class_rating" value="4"><label for="hc4">4</label>
+            <input type="radio" id="hc5" name="hbs_class_rating" value="5"><label for="hc5">5</label>
+          </div>
+          <span class="scale-end right">Excellent</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>For future treks, would you want to attend the same number of HBS classes or more? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="hbs_class_future" value="more" required><span>More — I'd love to sit in on additional classes</span></label>
+          <label><input type="radio" name="hbs_class_future" value="same"><span>Same — the number we attended was about right</span></label>
+          <label><input type="radio" name="hbs_class_future" value="fewer"><span>Fewer — I'd rather spend the time on other activities</span></label>
+          <label><input type="radio" name="hbs_class_future" value="not_needed"><span>Not needed — it wasn't a highlight for me</span></label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Any quick thoughts on the HBS class experience?</label>
+        <textarea name="hbs_class_comments" placeholder="Anything that stood out, surprised you or could be improved…"></textarea>
+      </div>
+    </div>
+
+    <!-- 05 · HBS Conference -->
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">HBS Conference</span>
+    </div>
+    <div class="card">
+      <div class="callout">
+        <strong>Sunday, 8 March — Klarman Hall, HBS</strong><br>
+        Keynotes from Audemars Piguet (Olivier Audemars), Merck KGaA (Johannes Baillou) and GMR (G.B.S. Raju). Panels featuring Grupo MYT &amp; Milo's Tea, Chopard &amp; Assouline, and Heritage Holdings &amp; Porsche — moderated by Josh Baron and Christina Wing.
+      </div>
+      <div class="form-group">
+        <label>Rate the HBS conference overall <span class="req">*</span>
+          <span class="hint">1 = Poor, 5 = Excellent</span>
+        </label>
+        <div class="scale-row">
+          <span class="scale-end">Poor</span>
+          <div class="scale-btns">
+            <input type="radio" id="c1" name="conf_rating" value="1" required><label for="c1">1</label>
+            <input type="radio" id="c2" name="conf_rating" value="2"><label for="c2">2</label>
+            <input type="radio" id="c3" name="conf_rating" value="3"><label for="c3">3</label>
+            <input type="radio" id="c4" name="conf_rating" value="4"><label for="c4">4</label>
+            <input type="radio" id="c5" name="conf_rating" value="5"><label for="c5">5</label>
+          </div>
+          <span class="scale-end right">Excellent</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Which session stood out most to you? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="conf_standout" value="audemars" required><span><strong>Keynote — Audemars Piguet</strong> &nbsp;·&nbsp; A Tradition in Time with Olivier Audemars</span></label>
+          <label><input type="radio" name="conf_standout" value="food_bev"><span><strong>Panel — Grupo MYT &amp; Milo's Tea</strong> &nbsp;·&nbsp; Family Leadership in Food &amp; Beverage (mod. Josh Baron)</span></label>
+          <label><input type="radio" name="conf_standout" value="luxury"><span><strong>Panel — Chopard &amp; Assouline</strong> &nbsp;·&nbsp; Next Gen Leaders in European Luxury (mod. Christina Wing)</span></label>
+          <label><input type="radio" name="conf_standout" value="merck"><span><strong>Keynote — Merck KGaA</strong> &nbsp;·&nbsp; Innovating for Life with Johannes Baillou (mod. Christina Wing)</span></label>
+          <label><input type="radio" name="conf_standout" value="gmr"><span><strong>Keynote — GMR</strong> &nbsp;·&nbsp; Building the Future with G.B.S. Raju (mod. Vikram Gandhi)</span></label>
+          <label><input type="radio" name="conf_standout" value="heritage"><span><strong>Panel — Heritage Holdings &amp; Porsche</strong> &nbsp;·&nbsp; How Family Business Leaders Build New Legacies (mod. Josh Baron)</span></label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>What did you enjoy most about the conference? <span class="hint">(select all that apply)</span></label>
+        <div class="check-group">
+          <label><input type="checkbox" name="conf_liked" value="speakers"><span>Quality and calibre of the speakers</span></label>
+          <label><input type="checkbox" name="conf_liked" value="networking"><span>Networking with students from other schools</span></label>
+          <label><input type="checkbox" name="conf_liked" value="content"><span>Depth and relevance of the content</span></label>
+          <label><input type="checkbox" name="conf_liked" value="venue"><span>The HBS venue and setting</span></label>
+          <label><input type="checkbox" name="conf_liked" value="panels"><span>Panel format and quality of moderation</span></label>
+          <label><input type="checkbox" name="conf_liked" value="other"><span>Other</span></label>
+        </div>
+        <div class="other-input-wrap"><label for="conf_liked_other">If other, please specify</label><textarea class="other-input" id="conf_liked_other" name="conf_liked_other" placeholder="Type your response here…"></textarea></div>
+      </div>
+      <div class="form-group">
+        <label>What did you enjoy least or feel could have been better? <span class="hint">(select all that apply)</span></label>
+        <div class="check-group">
+          <label><input type="checkbox" name="conf_disliked" value="too_long"><span>Too long — the day felt overstretched</span></label>
+          <label><input type="checkbox" name="conf_disliked" value="too_broad"><span>Content was too broad or not applicable enough</span></label>
+          <label><input type="checkbox" name="conf_disliked" value="networking_limited"><span>Not enough structured networking time</span></label>
+          <label><input type="checkbox" name="conf_disliked" value="speakers_weak"><span>Some speakers were less engaging than expected</span></label>
+          <label><input type="checkbox" name="conf_disliked" value="timing"><span>Timing clashed with other parts of the trip</span></label>
+          <label><input type="checkbox" name="conf_disliked" value="other"><span>Other</span></label>
+        </div>
+        <div class="other-input-wrap"><label for="conf_disliked_other">If other, please specify</label><textarea class="other-input" id="conf_disliked_other" name="conf_disliked_other" placeholder="Type your response here…"></textarea></div>
+      </div>
+      <div class="form-group">
+        <label>How would you rate the moderators overall? <span class="req">*</span>
+          <span class="hint">1 = Poor, 5 = Excellent</span>
+        </label>
+        <div class="scale-row">
+          <span class="scale-end">Poor</span>
+          <div class="scale-btns">
+            <input type="radio" id="mod1" name="moderator_rating" value="1" required><label for="mod1">1</label>
+            <input type="radio" id="mod2" name="moderator_rating" value="2"><label for="mod2">2</label>
+            <input type="radio" id="mod3" name="moderator_rating" value="3"><label for="mod3">3</label>
+            <input type="radio" id="mod4" name="moderator_rating" value="4"><label for="mod4">4</label>
+            <input type="radio" id="mod5" name="moderator_rating" value="5"><label for="mod5">5</label>
+          </div>
+          <span class="scale-end right">Excellent</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Which moderator stood out most to you?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="best_moderator" value="josh_baron"><span>Josh Baron — Food &amp; Beverage panel and Heritage Holdings &amp; Porsche panel</span></label>
+          <label><input type="radio" name="best_moderator" value="christina_wing"><span>Christina Wing — European Luxury panel and Merck KGaA keynote</span></label>
+          <label><input type="radio" name="best_moderator" value="vikram_gandhi"><span>Vikram Gandhi — GMR keynote</span></label>
+          <label><input type="radio" name="best_moderator" value="equally"><span>All were equally strong</span></label>
+          <label><input type="radio" name="best_moderator" value="other"><span>Other</span></label>
+        </div>
+        <div class="other-input-wrap"><label for="best_moderator_other">If other, please specify</label><textarea class="other-input" id="best_moderator_other" name="best_moderator_other" placeholder="Type your response here…"></textarea></div>
+      </div>
+      <div class="form-group">
+        <label>How did you feel about the agenda format? <span class="req">*</span>
+          <span class="hint">The day was heavily panel-based — 3 panels and 3 keynotes</span>
+        </label>
+        <div class="radio-group">
+          <label><input type="radio" name="agenda_format" value="loved_panels" required><span>I loved the panel format — hearing multiple voices worked well</span></label>
+          <label><input type="radio" name="agenda_format" value="too_many_panels"><span>Too many panels — more standalone keynotes would have been better</span></label>
+          <label><input type="radio" name="agenda_format" value="mix_better"><span>The mix of keynotes and panels was right but the pacing could improve</span></label>
+          <label><input type="radio" name="agenda_format" value="more_interactive"><span>I would have preferred more interactive or workshop-style sessions</span></label>
+          <label><input type="radio" name="agenda_format" value="other"><span>Other</span></label>
+        </div>
+        <div class="other-input-wrap"><label for="agenda_format_other">If other, please specify</label><textarea class="other-input" id="agenda_format_other" name="agenda_format_other" placeholder="Type your response here…"></textarea></div>
+      </div>
+      <div class="form-group">
+        <label>Any suggestions on how to improve the agenda format for next year?</label>
+        <textarea name="agenda_suggestions" placeholder="More Q&amp;A time, fewer panels, different session lengths, breakout groups…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Any other thoughts on the conference?</label>
+        <textarea name="conf_other" placeholder="What would make it worth attending again? Any sessions, speakers or formats you'd want to see?"></textarea>
+      </div>
+    </div>
+
+    <!-- 07 · Get Involved -->
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">Get Involved with the FBC</span>
+    </div>
+    <div class="card">
+      <div class="callout">
+        <strong>We're building something.</strong> The FBC is growing — our next flagship event is the <strong>IESE Family Business Conference on the 14th of November</strong> in Barcelona. We're looking for motivated members to help shape it.
+      </div>
+      <div class="form-group">
+        <label>Are you interested in getting more involved with the FBC? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="get_involved" value="yes_active" required><span>Yes — I'd like to take on an active role in the IESE Family Business Conference (14th November)</span></label>
+          <label><input type="radio" name="get_involved" value="yes_light"><span>Yes — happy to help in a lighter capacity (reviewing, attending planning meetings)</span></label>
+          <label><input type="radio" name="get_involved" value="maybe"><span>Maybe — tell me more first</span></label>
+          <label><input type="radio" name="get_involved" value="no"><span>Not right now — too much on my plate</span></label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Which areas would you want to contribute to? <span class="hint">(select all that apply)</span></label>
+        <div class="check-group">
+          <label><input type="checkbox" name="contribute" value="speakers"><span>Speaker recruitment and outreach</span></label>
+          <label><input type="checkbox" name="contribute" value="sponsors"><span>Sponsor and partner relations</span></label>
+          <label><input type="checkbox" name="contribute" value="logistics"><span>Event logistics and operations</span></label>
+          <label><input type="checkbox" name="contribute" value="content"><span>Content and programming — panels, themes, format</span></label>
+          <label><input type="checkbox" name="contribute" value="comms"><span>Communications and marketing</span></label>
+          <label><input type="checkbox" name="contribute" value="interschool"><span>Inter-school relations and partnerships</span></label>
+          <label><input type="checkbox" name="contribute" value="open"><span>Open to wherever I'm most useful</span></label>
+          <label><input type="checkbox" name="contribute" value="other"><span>Other</span></label>
+        </div>
+        <div class="other-input-wrap"><label for="contribute_other">If other, please specify</label><textarea class="other-input" id="contribute_other" name="contribute_other" placeholder="Type your response here…"></textarea></div>
+      </div>
+      <div class="form-group">
+        <label>Is there anything specific you'd like to see the FBC do next year?</label>
+        <textarea name="fbc_ideas" placeholder="New events, formats, partnerships, topics — anything goes…"></textarea>
+      </div>
+    </div>
+
+    <!-- 07 · Logistics & Social -->
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-title">Logistics &amp; Social</span>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label>Rate the logistics and organisation of the trek <span class="req">*</span>
+          <span class="hint">1 = Poor, 5 = Excellent</span>
+        </label>
+        <div class="scale-row">
+          <span class="scale-end">Poor</span>
+          <div class="scale-btns">
+            <input type="radio" id="l1" name="logistics_rating" value="1" required><label for="l1">1</label>
+            <input type="radio" id="l2" name="logistics_rating" value="2"><label for="l2">2</label>
+            <input type="radio" id="l3" name="logistics_rating" value="3"><label for="l3">3</label>
+            <input type="radio" id="l4" name="logistics_rating" value="4"><label for="l4">4</label>
+            <input type="radio" id="l5" name="logistics_rating" value="5"><label for="l5">5</label>
+          </div>
+          <span class="scale-end right">Excellent</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Which social events did you attend? <span class="hint">(select all that apply)</span></label>
+        <div class="check-group">
+          <label><input type="checkbox" name="social" value="friday_dinner"><span>Friday Dinner — Atlantic Fish Company</span></label>
+          <label><input type="checkbox" name="social" value="night_out"><span>Friday Night Out</span></label>
+          <label><input type="checkbox" name="social" value="mit_tour"><span>Saturday MIT Tour</span></label>
+          <label><input type="checkbox" name="social" value="happy_hour"><span>Saturday Pre-Conference Happy Hour — 730 Tavern</span></label>
+          <label><input type="checkbox" name="social" value="post_conf"><span>Post-Conference Happy Hour — Spangler</span></label>
+          <label><input type="checkbox" name="social" value="clubbing"><span>Saturday Night — Caveau</span></label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Which social event was the highlight of the trip?</label>
+        <input type="text" name="social_highlight" placeholder="e.g. Dinner at Atlantic Fish, happy hour at 730 Tavern…">
+      </div>
+      <div class="form-group">
+        <label>Any feedback on logistics, hotel, venues or scheduling?</label>
+        <textarea name="logistics_feedback" placeholder="Timing, hotel location, group size, anything that could have run more smoothly…"></textarea>
+      </div>
+    </div>
+
+    <!-- 08 · Looking Ahead -->
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <span class="section-title">Looking Ahead</span>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label>What was the single best moment or takeaway of the whole trek?</label>
+        <textarea name="best_moment" placeholder="A conversation, a session, a place, an insight…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>What one thing should we change for the 2027 Boston Trek?</label>
+        <textarea name="change_one" placeholder="Be specific — the more actionable the better"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Would you suggest a different city or host organisation for next year's trek?</label>
+        <input type="text" name="next_destination" placeholder="City and host organisation you'd suggest…">
+      </div>
+      <div class="form-group">
+        <label>Any other comments for the leadership team?</label>
+        <textarea name="other" placeholder="Anything else — no filter needed"></textarea>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-area">
+      <button type="submit" class="submit-btn">Submit Feedback</button>
+      <p class="submit-note">Responses are collected anonymously unless you chose to include your name &amp; email above.</p>
+    </div>
+
+  </form>
+</div>
+
+<!-- Thank You Overlay -->
+<div id="thankyou">
+  <div class="ty-box">
+    <div class="ty-icon">✓</div>
+    <h2>Thank You</h2>
+    <p>Your feedback has been submitted. It will be reviewed by the FBC leadership team and used to improve future treks and events.</p>
+    <button class="ty-close" onclick="document.getElementById('thankyou').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<footer>
+  <strong>IESE Family Business Club</strong> &nbsp;·&nbsp; MBA Class of 2027 &nbsp;·&nbsp; Boston Trek 2026
+</footer>
+
+<script>
+  var form = document.getElementById('feedbackForm');
+
+  /* FormSubmit.co hidden fields */
+  var subject = document.createElement('input');
+  subject.type = 'hidden';
+  subject.name = '_subject';
+  subject.value = 'Boston Trek Feedback — New Response';
+  form.appendChild(subject);
+
+  var next = document.createElement('input');
+  next.type = 'hidden';
+  next.name = '_next';
+  next.value = window.location.href.split('?')[0] + '?submitted=true';
+  form.appendChild(next);
+
+  var captcha = document.createElement('input');
+  captcha.type = 'hidden';
+  captcha.name = '_captcha';
+  captcha.value = 'false';
+  form.appendChild(captcha);
+
+  /* Show thank you overlay on redirect back */
+  if (window.location.search.indexOf('submitted=true') > -1) {
+    document.getElementById('thankyou').classList.add('show');
+    window.history.replaceState({}, '', window.location.pathname);
+  }
+
+  /* Validate and highlight unanswered required fields on submit */
+  form.addEventListener('submit', function(e) {
+    /* Clear previous highlights */
+    var old = form.querySelectorAll('.unanswered');
+    for (var i = 0; i < old.length; i++) {
+      old[i].classList.remove('unanswered');
+    }
+
+    /* Find all required field names */
+    var required = form.querySelectorAll('[required]');
+    var seen = {};
+    var missing = [];
+
+    for (var i = 0; i < required.length; i++) {
+      var field = required[i];
+      var name = field.name;
+      if (seen[name]) continue;
+      seen[name] = true;
+
+      var answered = false;
+      if (field.type === 'radio') {
+        answered = !!form.querySelector('input[name="' + name + '"]:checked');
+      } else if (field.type === 'text' || field.type === 'email' || field.tagName === 'TEXTAREA') {
+        answered = field.value.trim() !== '';
+      } else {
+        answered = field.value !== '';
+      }
+
+      if (!answered) {
+        var group = field.closest('.form-group');
+        if (group) {
+          group.classList.add('unanswered');
+          missing.push(group);
+        }
+      }
+    }
+
+    if (missing.length > 0) {
+      e.preventDefault();
+      missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+</script>
+
+</body>
+</html>
